@@ -9,14 +9,14 @@
   aircraftHeading: 'Featured Aircraft',
   about: [
     {
-      text: 'The first world I designed using SaccFlight, this served as my first experience and testing environment for learning how to create aircraft and utilize SaccFlight at a basic level. Assets and the environment were crude, and my abilty to create aircraft even moreso, but it was the starting point that I would expand on for future public worlds.',
+      text: 'A world originally designed for the Skyward Flight Media\'s summer airshow event, this world is intended to eventually be redone in a fashion to allow anyone to enjoy a beachside airshow with a variety of aircraft I have previously made from other worlds.',
       image: '/static/worlds/airshowbeach/world_airshowbeach.jpg',
       imageAlt: '',
       align: 'image-right',
       list: []
     },
     {
-      text: 'Development of this world would end as I put my resources in projects outside of VRC, and by the time I was back in VRChat and the devs pushed out an update changing the layers in Unity, I had put my focus on creating new worlds, so this world to this day is still unusable.',
+      text: 'The world is currently in a state of being a work-in-progress, and will be worked on over time to allow for older aircraft to play nicely with newer code, which is an undertaking on itself.',
       image: '/static/worlds/airshowbeach/ab_p1.jpg',
       imageAlt: '',
       align: 'image-left',
