@@ -45,20 +45,7 @@ function renderWorldPage(worldId) {
         <div class="world-tags">${tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
         <h1>${world.sitetitle || world.title}</h1>
         <p class="world-hero-tagline">${world.tagline || world.description}</p>
-        <div class="world-hero-actions">
-          ${world.vrcUrl ? `<a class="button button-primary" href="${world.vrcUrl}" target="_blank" rel="noreferrer">Visit in VRChat <span aria-hidden="true">↗</span></a>` : ''}
-          <a class="button button-secondary" href="#world-overview">Explore details <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <a class="world-scroll-cue" href="#world-overview" aria-label="Scroll to world details">Scroll to explore <span>↓</span></a>
-    </section>
-
-    <section id="world-overview" class="world-facts-section">
-      <div class="container world-facts">
-        <div><span class="world-fact-label">Released</span><strong>${world.releaseDate || '—'}</strong></div>
-        <div><span class="world-fact-label">Current build</span><strong>v${world.version || '—'}</strong><small>${world.versionDate || 'Date TBA'}</small></div>
-        <div><span class="world-fact-label">Compatibility</span><div class="world-platforms">${worldPagePlatforms(world.platformSupport)}</div></div>
-        <div><span class="world-fact-label">World visits</span><strong>${Number(world.visits || 0).toLocaleString()}</strong><small>${world.visitsDate || ''}</small></div>
+        ${world.vrcUrl ? `<div class="world-hero-actions"><a class="button button-primary" href="${world.vrcUrl}" target="_blank" rel="noreferrer">Visit in VRChat</a></div>` : ''}
       </div>
     </section>
 
@@ -80,7 +67,7 @@ function renderWorldPage(worldId) {
 
     ${world.vrcUrl ? `
       <div class="world-about-cta container">
-        <a class="button button-primary" href="${world.vrcUrl}" target="_blank" rel="noreferrer">Visit in VRChat <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" href="${world.vrcUrl}" target="_blank" rel="noreferrer">Visit in VRChat</a>
       </div>
     ` : ''}
 
@@ -92,6 +79,15 @@ function renderWorldPage(worldId) {
         <div class="world-aircraft-grid">
           ${(world.aircraft || []).map((aircraft) => `<article><img src="${aircraft.image}" alt="${aircraft.name}" /><h3>${aircraft.name}</h3></article>`).join('')}
         </div>
+      </div>
+    </section>
+
+    <section id="world-overview" class="world-facts-section">
+      <div class="container world-facts">
+        <div><span class="world-fact-label">Released</span><strong>${world.releaseDate || '—'}</strong></div>
+        <div><span class="world-fact-label">Current build</span><strong>v${world.version || '—'}</strong><small>${world.versionDate || 'Date TBA'}</small></div>
+        <div><span class="world-fact-label">Compatibility</span><div class="world-platforms">${worldPagePlatforms(world.platformSupport)}</div></div>
+        <div><span class="world-fact-label">World visits</span><strong>${Number(world.visits || 0).toLocaleString()}</strong><small>${world.visitsDate || ''}</small></div>
       </div>
     </section>
   `;

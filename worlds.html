@@ -21,43 +21,12 @@
         <section class="worlds-intro section">
           <div class="container">
             <h1>World Catalogue</h1>
-            <p class="worlds-intro-copy">Explore every world I've released for VRC, or played a role in developing.</p>
           </div>
         </section>
-
-        <section class="featured-carousel-section highlights-topo-section">
-          <div class="container">
-            <h2>Highlights</h2>
-            <div id="featured-carousel" class="featured-carousel" aria-live="polite"></div>
-            <div id="carousel-dots" class="carousel-dots" aria-label="Choose featured world"></div>
-            <!--<div class="carousel-controls" aria-label="Featured world controls">
-                <button id="carousel-previous" class="carousel-control" type="button" aria-label="Previous featured world">&#8592;</button>
-                <button id="carousel-next" class="carousel-control" type="button" aria-label="Next featured world">&#8594;</button>
-              </div>-->
-            <div class="carousel-scroll-cue-wrap">
-              <a class="carousel-scroll-cue" href="#world-library" aria-label="Scroll to the complete world collection">
-                <span>More worlds</span>
-                <span class="carousel-scroll-arrow" aria-hidden="true">&#8595;</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section id="world-library" class="world-library-section section">
         <div class="container">
-          <div class="world-library-heading">
-            <div>
-              <h2>Complete Collection</h2>
-            </div>
-            <div class="world-stats" aria-label="World collection statistics">
-              <span><strong id="total-worlds-count">0</strong> Total Worlds</span>
-              <span><strong id="total-visits-count">0</strong> Combined Visits</span>
-            </div>
-          </div>
           <div id="all-worlds-container" class="project-grid worlds-grid"></div>
         </div>
-      </section>
+      </div>
     </main>
 
     <div id="site-footer"></div>
@@ -93,7 +62,6 @@
 
       function getWorldTags(world) {
         return [
-          world.unlisted && 'Unlisted',
           world.comingSoon && 'Coming Soon',
           isRecentlyUpdated(world.versionDate) && 'Recently Updated'
         ].filter(Boolean);
@@ -117,7 +85,7 @@
                 <p>${world.tagline || world.description}</p>
                 <div class="featured-slide-footer">
                   <span>v${world.version || '&mdash;'} &middot; ${world.versionDate || world.releaseDate || 'Date TBA'}</span>
-                  <a href="${world.link || '#'}">View World <span aria-hidden="true">&#8599;</span></a>
+                  <a href="${world.link || '#'}">World Details</a>
                 </div>
               </div>
             </article>
@@ -169,10 +137,6 @@
           loadPartial('site-footer', '/partials/footer-cinematic.html')
         ]);
         initializeMenu();
-        const featuredWorlds = worldsData.filter((world) => world.featured);
-        renderFeaturedCarousel(featuredWorlds);
-        document.getElementById('total-worlds-count').textContent = worldsData.length;
-        document.getElementById('total-visits-count').textContent = worldsData.reduce((sum, world) => sum + (world.visits || 0), 0).toLocaleString();
         loadAllWorlds('all-worlds-container');
       });
     </script>

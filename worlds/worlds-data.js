@@ -332,16 +332,14 @@ function isRecentlyUpdated(updateDate) {
 // Function to generate HTML for a single cinematic world card
 function generateWorldCard(world, index = 0, hideMedium = false) {
     const tags = [
-        world.unlisted && 'Unlisted',
         world.comingSoon && 'Coming Soon',
         isRecentlyUpdated(world.versionDate) && 'Recently Updated'
     ].filter(Boolean);
-    const mediumHideClass = hideMedium && index === 2 ? '' : '';
+    const mediumHideClass = hideMedium && index === 2 ? 'hide-medium' : '';
     return `
         <article class="project-card ${mediumHideClass}" data-update-date="${world.versionDate || ''}">
             <div class="project-image-wrap">
                 <img src="${world.image}" alt="${world.title}"${world.comingSoon ? ' class="project-image-coming-soon"' : ''} />
-                <div class="project-image-gradient"></div>
                 ${tags.length ? `<div class="project-tags">${tags.map((tag) => `<span>${tag}</span>`).join('')}</div>` : ''}
             </div>
             <div class="project-body">
@@ -349,7 +347,7 @@ function generateWorldCard(world, index = 0, hideMedium = false) {
                 <p>${world.description}</p>
                 <div class="project-footer">
                     <span class="project-version">v${world.version || '—'} · ${world.versionDate || world.releaseDate || 'Date TBA'}</span>
-                    <a href="${world.link || '#'}">View World <span aria-hidden="true">↗</span></a>
+                    <a href="${world.link || '#'}">World Details</a>
                 </div>
             </div>
         </article>
